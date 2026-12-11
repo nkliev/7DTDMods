@@ -97,8 +97,8 @@
 		<display_value name="dEntityDamageAimingSniper" value=".1"/>
 		<conditional>
 			<if cond="mod_loaded('BeefedMods')">
-				<display_value name="dSpreadMultiplierAiming" value="-.25"/>
-				<display_value name="dSpreadMultiplierAimingRifleArchery" value="-.25"/>
+				<display_value name="dSpreadMultiplierAiming" value="-.3"/>
+				<display_value name="dSpreadMultiplierAimingRifleArchery" value="-.3"/>
 			</if>
 			<else>
 				<display_value name="dSpreadMultiplierAiming" value="-.18"/>
@@ -113,8 +113,16 @@
 		<display_value name="dZoomOut" value="20"/>
 		<display_value name="dZoomIn" value="10"/>
 		<display_value name="dEntityDamageAimingSniper" value=".1"/>
-		<display_value name="dSpreadMultiplierAiming" value="-.25"/>
-		<display_value name="dSpreadMultiplierAimingRifleArchery" value="-.25"/>
+		<conditional>
+			<if cond="mod_loaded('BeefedMods')">
+				<display_value name="dSpreadMultiplierAiming" value="-.4"/>
+				<display_value name="dSpreadMultiplierAimingRifleArchery" value="-.4"/>
+			</if>
+			<else>
+				<display_value name="dSpreadMultiplierAiming" value="-.25"/>
+				<display_value name="dSpreadMultiplierAimingRifleArchery" value="-.25"/>
+			</else>
+		</conditional>
 	</append>
 	<append xpath="/item_modifiers/item_modifier[@name='modGunReflexSight']">
 		<property name="DisplayType" value="modGunReflexSight"/>

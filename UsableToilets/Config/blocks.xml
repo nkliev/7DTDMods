@@ -1,5 +1,5 @@
 <config>
-	<append xpath="/blocks/block[starts-with(@name,'cntToilet')]">
+	<append xpath="/blocks/block[starts-with(@name,'cntToilet') or starts-with(@name,'portaPotty') and not(contains(@name,'Damaged'))]">
 		<property name="BuffsWhenWalkedOn" value="buffOnToilet"/>
 	</append>
 </config>

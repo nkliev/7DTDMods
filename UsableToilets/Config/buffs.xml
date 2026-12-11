@@ -4,14 +4,37 @@
 			<stack_type value="ignore"/>
 			<duration value=".34"/>
 			<effect_group>
-			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryCounter" operation="subtract" value="20">
-				<requirement name="CVarCompare" cvar="$dysenteryCounter" operation="GT" value="0"/>
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
-			</triggered_effect>
-			<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="shittinglol">
 				<requirement name="CVarCompare" cvar="$dysenteryCounter" operation="GT" value="0"/>
+				<requirement name="CVarCompare" cvar="$dysenteryCureCounter" operation="LTE" value="0"/>
+				<requirement name="!HasBuff" buff="buffDysentery01UntreatedDiarrhea"/>
+				<requirement name="!HasBuff" buff="buffDysentery01GetBetterDiarrhea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryNextPoopAttack" operation="add" value="randomint(0,10)"/>
+			</effect_group>
+			<effect_group>
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
-			</triggered_effect>
+				<requirement name="CVarCompare" cvar="$dysenteryCounter" operation="GT" value="0"/>
+				<requirement name="CVarCompare" cvar="$dysenteryCureCounter" operation="GT" value="0"/>
+				<requirement name="!HasBuff" buff="buffDysentery01UntreatedDiarrhea"/>
+				<requirement name="!HasBuff" buff="buffDysentery01GetBetterDiarrhea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryNextPoopAttack" operation="add" value="randomint(0,50)"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryCureCounter" operation="subtract" value="10"/>
+			</effect_group>
+			<effect_group>
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="$dysenteryCounter" operation="GT" value="0"/>
+				<requirement name="HasBuff" buff="buffDysentery01UntreatedDiarrhea"/>
+				<requirement name="!HasBuff" buff="buffDysentery01GetBetterDiarrhea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryCounter" operation="subtract" value="randomint(0,12)"/>
+				<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="shittinglol"/>
+			</effect_group>
+			<effect_group>
+				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
+				<requirement name="CVarCompare" cvar="$dysenteryCounter" operation="GT" value="0"/>
+				<requirement name="HasBuff" buff="buffDysentery01GetBetterDiarrhea"/>
+				<requirement name="!HasBuff" buff="buffDysentery01UntreatedDiarrhea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$dysenteryCounter" operation="subtract" value="randomint(0,25)"/>
+				<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="shittinglol"/>
 			</effect_group>
 		</buff>
 	</append>

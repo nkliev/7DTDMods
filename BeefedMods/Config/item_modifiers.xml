@@ -30,7 +30,10 @@
 		<passive_effect name="SpreadDegreesVertical" operation="perc_add" value="-.1"/>
 		<passive_effect name="SpreadDegreesHorizontal" operation="perc_add" value="-.1"/>
 	</append>
-	<set xpath="/item_modifiers/item_modifier[starts-with(@name,'modGunScope')]/effect_group[@name='mod effects']/passive_effect[@name='SpreadMultiplierAiming']/@value">-.25</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modGunScopeSmall']/effect_group[@name='mod effects']/passive_effect[@name='SpreadMultiplierAiming']/@value">-.25</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modGunScopeMedium']/effect_group[@name='mod effects']/passive_effect[@name='SpreadMultiplierAiming']/@value">-.3</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modGunScopeLarge']/effect_group[@name='mod effects']/passive_effect[@name='SpreadMultiplierAiming']/@value">-.4</set>
+	<set xpath="/item_modifiers/item_modifier[starts-with(@name,'modGunScope') and not(@installable_tags='smallTopAttachments')]/@installable_tags">smallTopAttachments</set>
 	<set xpath="/item_modifiers/item_modifier[@name='modGunReflexSight']/effect_group/passive_effect[@name='WeaponHandling']/@value">.4</set>
 	<append xpath="/item_modifiers/item_modifier[@name='modGunReflexSight']/effect_group[@name='mod effects']">
 		<passive_effect name="SpreadMultiplierAiming" operation="perc_add" value="-.3" tags="perkGunslinger,perkDeadEye,perkMachineGunner,perkArchery,admin"/>
@@ -54,6 +57,7 @@
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modGunBarrelExtender']/effect_group/passive_effect[@name='MaxRange']" name="value">1</setattribute>
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modGunMuzzleBrake']/effect_group/passive_effect[@name='KickDegreesHorizontalMin']" name="value">-.25</setattribute>
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modGunMuzzleBrake']/effect_group/passive_effect[@name='KickDegreesHorizontalMax']" name="value">-.25</setattribute>
+	<set xpath="/item_modifiers/item_modifier[@name='modGunBipod']/@modifier_tags">grips</set>
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modGunBipod']/effect_group/passive_effect[@name='SpreadMultiplierAiming' and @value='-.08']" name="value">-.5</setattribute>
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modGunBipod']/effect_group/passive_effect[@name='SpreadMultiplierAiming' and @value='-.09']" name="value">-.25</setattribute>
 	<setattribute xpath="/item_modifiers/item_modifier[@name='modShotgunSawedOffBarrel']" name="installable_tags">barrelAttachments,turretRanged</setattribute>
