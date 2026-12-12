@@ -1,0 +1,6 @@
+<config>
+	<append xpath="/blocks/block[@name='bloodDecor01']">
+		<property name="MaxDamage" value="1"/>
+	</append>
+	<set xpath="/blocks/block[@name='bodyBagBlack']/property[@name='MaxDamage']/@value">80</set>
+</config>
