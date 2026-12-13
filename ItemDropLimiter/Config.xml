@@ -164,5 +164,12 @@
 			<Biome name="snow" limit="20"/>
 			<Biome name="wasteland" limit="65536"/>
 		</Item>
+		<Item name="backpackSkillMagazine"><!--magazine max 100-->
+			<Biome name="pine_forest" limit="5"/>
+			<Biome name="burnt_forest" limit="10"/>
+			<Biome name="desert" limit="15"/>
+			<Biome name="snow" limit="20"/>
+			<Biome name="wasteland" limit="65536"/>
+		</Item>
 	</LimitedItems>
 </Config>
